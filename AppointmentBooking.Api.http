@@ -4,3 +4,50 @@ GET {{AppointmentBooking.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/testing
+Accept: application/json
+
+###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/appointments
+Accept: application/json
+
+###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/clinic/settings
+Accept: application/json
+
+###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/appointments/available-slots?date=2026-12-07&duration=30&providerId=dr-carter
+Accept: application/json
+
+###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/appointments/available-slot-count?days=7
+Accept: application/json
+
+###
+
+GET {{AppointmentBooking.Api_HostAddress}}/api/notifications
+Accept: application/json
+
+###
+
+POST {{AppointmentBooking.Api_HostAddress}}/api/appointments
+Content-Type: application/json
+
+{
+  "clientName": "Jamie Doe",
+  "email": "jamie@example.com",
+  "phone": "+1 415 555 0101",
+  "visitType": "General consultation",
+  "reason": "Annual check-up",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "duration": 30,
+  "providerId": "dr-carter"
+}
+
+###
