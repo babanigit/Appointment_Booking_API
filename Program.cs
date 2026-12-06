@@ -8,9 +8,9 @@ builder.Services.AddControllers();
 builder.Services.AddSingleton<InMemoryClinicStore>();
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AngularDevelopment", policy =>
+    options.AddPolicy("frontendDev", policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:4200")
+        policy.WithOrigins("*")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -28,7 +28,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseCors("AngularDevelopment");
+app.UseCors("frontendDev");
 app.UseAuthorization();
 
 app.MapControllers();
